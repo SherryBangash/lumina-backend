@@ -2,6 +2,8 @@ fastapi
 uvicorn
 sqlalchemy
 pydantic-settings
+pydantic[email]
+email-validator
 psycopg[binary]
 slowapi
 alembic
