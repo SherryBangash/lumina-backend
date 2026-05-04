@@ -1,0 +1,34 @@
+[tool.poetry]
+name = "lumina-backend"
+version = "0.2.0"
+description = "AI-Powered E-commerce Backend"
+authors = ["Lumina AI Team"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.111.0"
+uvicorn = "^0.30.1"
+sqlalchemy = "^2.0.30"
+pydantic-settings = "^2.2.1"
+psycopg = {extras = ["binary"], version = "^3.1.18"}
+slowapi = "^0.1.9"
+alembic = "^1.13.1"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+python-multipart = "^0.0.9"
+redis = "^5.0.4"
+stripe = "^9.5.0"
+weaviate-client = "^4.5.4"
+httpx = "^0.27.0"
+python-dotenv = "^1.0.1"
+xhtml2pdf = "^0.2.16"
+aiokafka = "^0.10.0"
+elasticsearch = ">=8.0.0,<9.0.0"
+prometheus-client = "^0.20.0"
+locust = "^2.29.0"
+python-json-logger = "^2.0.7"
+
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

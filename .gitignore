@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+env/
+venv/
+ENV/
+lumina.db
+.pytest_cache/
+*.log
+.DS_Store
