@@ -1,5 +1,6 @@
 """Application configuration loaded from environment variables."""
 import logging
+import os
 from typing import Optional
 
 from pydantic import field_validator
@@ -32,7 +33,13 @@ class Settings(BaseSettings):
 
 
     # Database
-    database_url: str = "postgresql://postgres:postgres123@localhost:5432/lumina_db"
+    # Read from the DATABASE_URL environment variable, which Railway injects automatically
+    # when a Postgres service is linked.  The localhost string is a local-dev fallback only
+    # and must never be used in a deployed environment.
+    database_url: str = os.environ.get(
+        "DATABASE_URL",
+        "postgresql://postgres:postgres123@localhost:5432/lumina_db",
+    )
     database_pool_min_size: int = 5
     database_pool_max_size: int = 20
 
@@ -49,7 +56,12 @@ class Settings(BaseSettings):
     embeddings_cache_dir: Optional[str] = None
 
     # Weaviate Vector DB
-    weaviate_url: str = "http://localhost:8080"
+    # Read from WEAVIATE_URL.  Defaults to Railway's internal DNS name so the service
+    # works out-of-the-box when Weaviate is deployed in the same Railway project.
+    weaviate_url: str = os.environ.get(
+        "WEAVIATE_URL",
+        "http://weaviate.railway.internal:8080",
+    )
     weaviate_index_name: str = "Product"
 
     # Phase 4: Logistics Simulation
