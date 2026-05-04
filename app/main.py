@@ -55,20 +55,32 @@ def _redact_db_url(raw_url: str) -> str:
 async def lifespan(app: FastAPI):
     """Application startup and shutdown events."""
     logger.info("Starting %s...", settings.app_name)
-    logger.info("Database URL: %s", _redact_db_url(settings.database_url))
-    logger.info("Embeddings model: %s", settings.embeddings_model_name)
-    logger.info("Weaviate URL: %s", settings.weaviate_url)
+    db_url = settings.database_url
+    logger.info("Database URL (redacted): %s", _redact_db_url(db_url))
+    
+    if "localhost" in db_url or "127.0.0.1" in db_url:
+        logger.warning("!!! WARNING: You are connecting to a LOCAL database. If this is Railway, check your DATABASE_URL environment variable !!!")
 
-    try:
-        with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
-        logger.info("Database connected successfully")
-    except SQLAlchemyError as exc:
-        logger.exception("Database connection failed: %s", exc)
-        raise RuntimeError("Backend database connection failed") from exc
-    except Exception:
-        logger.exception("Backend startup failed")
-        raise
+    # Retry logic for DB connection (helpful in cloud environments)
+    max_retries = 3
+    retry_delay = 5
+    connected = False
+    
+    for i in range(max_retries):
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            logger.info("Database connected successfully")
+            connected = True
+            break
+        except Exception as exc:
+            logger.warning(f"Database connection attempt {i+1}/{max_retries} failed. Retrying in {retry_delay}s...")
+            if i < max_retries - 1:
+                import time
+                time.sleep(retry_delay)
+            else:
+                logger.error("Final database connection attempt failed.")
+                raise RuntimeError("CRITICAL: Could not connect to database. Ensure DATABASE_URL is correct in Railway.") from exc
 
     # Start Kafka Producer
     await producer_manager.start()
