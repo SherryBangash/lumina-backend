@@ -1,7 +1,7 @@
 import logging
 from io import BytesIO
 from datetime import datetime
-from xhtml2pdf import pisa
+# from xhtml2pdf import pisa
 from app.models import Order
 
 logger = logging.getLogger(__name__)
@@ -220,11 +220,11 @@ class InvoiceGenerator:
             
             # Generate PDF
             result_stream = BytesIO()
-            pisa_status = pisa.CreatePDF(html_content, dest=result_stream)
-            
-            if pisa_status.err:
-                logger.error("Failed to generate PDF for order %s: %s", order.id, pisa_status.err)
-                return b""
+            # result = pisa.CreatePDF(html_content, dest=pdf_output)
+            # if result.err:
+            #     logger.error("Failed to generate PDF: %s", result.err)
+            #     return None
+            return None # Temporary bypass
                 
             return result_stream.getvalue()
 

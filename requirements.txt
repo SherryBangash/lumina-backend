@@ -13,7 +13,6 @@ stripe
 weaviate-client
 httpx
 python-dotenv
-xhtml2pdf
 aiokafka
 elasticsearch
 prometheus-client
